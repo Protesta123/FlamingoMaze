@@ -1,0 +1,168 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #1a1a2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+#gameContainer {
+  width: 680px;
+  height: 520px;
+  background: #1a1a2e;
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+}
+
+#gameCanvas {
+  display: block;
+  cursor: none;
+}
+
+/* Level display */
+#levelDisplay {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ff69b4;
+  font-size: 16px;
+  font-weight: bold;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 4px 16px;
+  border-radius: 20px;
+  display: none;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Start Screen */
+#startScreen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #1a1a2e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  z-index: 20;
+}
+
+#startScreen h1 {
+  color: #ff69b4;
+  font-size: 36px;
+  text-align: center;
+  text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+}
+
+#startScreen p {
+  color: #ccc;
+  font-size: 15px;
+  text-align: center;
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+.flamingo-icon {
+  font-size: 64px;
+}
+
+/* Win Screen */
+#winScreen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, #1a1a2e, #2d1b4e);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  z-index: 20;
+}
+
+#winScreen h1 {
+  color: #ffd700;
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+
+.win-sub {
+  color: #ff69b4;
+  font-size: 24px;
+  text-align: center;
+}
+
+@keyframes pulse {
+  from { text-shadow: 0 0 10px #ffd700; }
+  to   { text-shadow: 0 0 40px #ffd700, 0 0 60px #ff69b4; }
+}
+
+/* Scary Screen */
+#scaryScreen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: black;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 30;
+}
+
+#scaryImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: shake 0.08s infinite;
+}
+
+#scaryFallback {
+  font-size: 200px;
+  animation: shake 0.08s infinite;
+}
+
+@keyframes shake {
+  0%   { transform: translate(-3px, -3px) rotate(-1deg); }
+  25%  { transform: translate(3px,  2px) rotate(1deg); }
+  50%  { transform: translate(-2px, 3px) rotate(0deg); }
+  75%  { transform: translate(2px, -2px) rotate(-0.5deg); }
+  100% { transform: translate(-3px, 3px) rotate(1deg); }
+}
+
+/* Buttons */
+button {
+  background: #ff69b4;
+  color: white;
+  border: none;
+  padding: 14px 40px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #ff4fa3;
+}
+
+#restartBtn {
+  position: absolute;
+  bottom: 30px;
+  font-size: 15px;
+  padding: 10px 28px;
+}
